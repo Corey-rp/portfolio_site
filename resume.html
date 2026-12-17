@@ -19,27 +19,108 @@
       gap: 12px;
     }
 
-    .resume-frame-container {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-
-    iframe {
-      width: 100%;
-      height: 85vh;
-      min-height: 600px;
-      border: none;
-      display: block;
-    }
-
     .download-note {
       font-size: 0.8rem;
       color: var(--text-muted);
       margin-top: 14px;
       text-align: center;
+    }
+
+    .resume-doc { padding: 32px; }
+    .resume-doc + .resume-doc { margin-top: 20px; }
+    .resume-doc:hover { transform: none; box-shadow: var(--shadow-sm); }
+
+    .resume-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .resume-role {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .resume-doc h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .r-item + .r-item { margin-top: 16px; }
+
+    .r-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+    }
+
+    .r-head h3 { font-size: 1rem; }
+    .r-date { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+    .r-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+
+    .r-list {
+      margin: 8px 0 0 18px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+    .r-list li + li { margin-top: 4px; }
+
+    .r-skills { display: grid; gap: 8px; font-size: 0.88rem; }
+    .r-skills div { color: var(--text-muted); }
+    .r-skills strong { color: var(--text); font-weight: 600; }
+
+    .r-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    @media (max-width: 600px) {
+      .resume-doc { padding: 20px; }
+    }
+
+    @media print {
+      @page { size: Letter; margin: 0.45in 0.55in; }
+      html, body, .dark-mode, .dark-mode body {
+        background: #fff !important;
+        color: #111 !important;
+        --bg: #fff; --surface: #fff; --border: #ccc; --text: #111;
+        --text-muted: #333; --accent: #1d4ed8; --accent-light: #fff; --tag-bg: #fff;
+      }
+      body { font-size: 9.5pt; line-height: 1.35; }
+      .site-nav, footer, .btn, .download-note, .theme-btn, .no-print { display: none !important; }
+      .page-wrapper { min-height: 0; display: block; }
+      .container { max-width: none; padding: 0; }
+      .resume-wrapper { padding: 0; }
+      .resume-header { margin-bottom: 6px; }
+      .resume-header h1 { font-size: 20pt !important; }
+      .resume-header .section-label { display: none; }
+      .resume-doc, .dark-mode .resume-doc {
+        border: none; box-shadow: none; border-radius: 0; padding: 0 0 6px;
+        background: #fff; margin: 0 !important; transition: none;
+      }
+      .resume-doc h2 { margin: 6px 0 5px; padding-bottom: 2px; font-size: 8.5pt; border-bottom: 1px solid #999; }
+      .resume-role { font-size: 10pt; margin-top: 0; }
+      .resume-contact { font-size: 8.5pt; margin-top: 2px; gap: 0 10px; }
+      .r-item + .r-item { margin-top: 5px; }
+      .r-head h3 { font-size: 9.5pt; }
+      .r-date, .r-sub { font-size: 8.5pt; margin-top: 0; }
+      .r-list { font-size: 8.8pt; line-height: 1.3; margin: 2px 0 0 15px; }
+      .r-list li + li { margin-top: 1px; }
+      .r-skills { gap: 2px; font-size: 8.8pt; }
+      .r-tags { display: none; }
+      a { color: #111 !important; text-decoration: none; }
+      section { padding: 0; }
     }
   </style>
 </head>
@@ -72,15 +153,112 @@
           </a>
         </div>
 
-        <div class="resume-frame-container">
-          <iframe 
-            src="Corey_Richards-Persad_Resume.pdf"
-            title="Corey Richards-Persad Resume">
-          </iframe>
+        <div class="card resume-doc">
+          <p class="resume-role">Web Developer &middot; Atlanta, GA</p>
+          <div class="resume-contact">
+            <span>516-341-8027</span>
+            <a href="mailto:coreyrich1210@gmail.com">coreyrich1210@gmail.com</a>
+            <a href="https://www.linkedin.com/in/corey-richards-persad/" target="_blank" rel="noopener">linkedin.com/in/corey-richards-persad</a>
+            <a href="https://github.com/Corey-rp" target="_blank" rel="noopener">github.com/Corey-rp</a>
+          </div>
+        </div>
+
+        <div class="card resume-doc">
+          <h2>Education</h2>
+          <div class="r-item">
+            <div class="r-head"><h3>Georgia State University</h3><span class="r-date">December 2026</span></div>
+            <div class="r-sub">B.S. Computer Science &middot; Atlanta, GA</div>
+            <ul class="r-list">
+              <li>Coursework: Data Structures &amp; Algorithms, Cloud Computing, Software Development</li>
+              <li>Honors: HOPE Scholarship, Dean's List</li>
+              <li>Certification: CodePath Intro to Web Development, completed with Honors (Fall 2025)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card resume-doc">
+          <h2>Technical Skills</h2>
+          <div class="r-skills">
+            <div><strong>Frontend:</strong> JavaScript, React, Next.js, HTML/CSS, Tailwind, Three.js</div>
+            <div><strong>Backend &amp; Cloud:</strong> Node.js, Express, REST APIs, Supabase, PostgreSQL, Cloudflare Pages &amp; Workers, Authentication &amp; Role-Based Access Control</div>
+            <div><strong>Languages:</strong> Python, Java, SQL, TypeScript</div>
+            <div><strong>APIs &amp; Tools:</strong> Claude API (LLM integration), Twilio SMS, EmailJS, Git &amp; GitHub, VS Code</div>
+          </div>
+        </div>
+
+        <div class="card resume-doc">
+          <h2>Projects</h2>
+          <div class="r-item">
+            <div class="r-head"><h3>MSA Secure Pickup Package</h3><span class="r-date">Morehouse College STEM Achievers Program</span></div>
+            <div class="r-sub">React, PostgreSQL, Cloudflare, Twilio</div>
+            <ul class="r-list">
+              <li>Architected and shipped 3 interconnected production web apps (parent registration, admin dashboard, TA QR scanner) supporting secure daily pickup for a STEM summer program serving 100+ students.</li>
+              <li>Implemented QR verification, role-based access control, brute-force login protection, audit logging, and automated daily resets via pg_cron.</li>
+              <li>Integrated Twilio SMS and EmailJS parent notifications; deployed across custom Cloudflare Pages subdomains.</li>
+            </ul>
+          </div>
+          <div class="r-item">
+            <div class="r-head"><h3>REUPD: Reselling Dashboard &amp; Storefront</h3></div>
+            <div class="r-sub">Next.js, Tailwind, Supabase, Shopify</div>
+            <ul class="r-list">
+              <li>Built a mobile-responsive SaaS dashboard with full CRUD, sortable data views, modals, and a tiered pricing/landing experience.</li>
+              <li>Designed from wireframe through implementation, integrating Supabase and a Shopify storefront.</li>
+            </ul>
+          </div>
+          <div class="r-item">
+            <div class="r-head"><h3>SyllabusSync: AI Academic Calendar Generator</h3></div>
+            <div class="r-sub">React, Claude API, Cloudflare Workers</div>
+            <ul class="r-list">
+              <li>Built an app that uses an LLM to parse course syllabi, extract assignment and exam dates, and export .ics calendar files.</li>
+              <li>Designed a serverless Cloudflare Worker proxy that keeps API credentials out of client-side code.</li>
+            </ul>
+          </div>
+          <div class="r-item">
+            <div class="r-head"><h3>Pagewright: PDF-to-Flipbook Publisher</h3></div>
+            <div class="r-sub">JavaScript, PDF.js, Supabase, GitHub Pages</div>
+            <ul class="r-list">
+              <li>Built a static flipbook publisher with a page-curl reader that turns PDFs, photos, and videos into shareable publications, with no build step, deployed on GitHub Pages.</li>
+            </ul>
+          </div>
+          <div class="r-item">
+            <div class="r-head"><h3>Corey's Worldly Travels: Interactive 3D Travel Site</h3></div>
+            <div class="r-sub">JavaScript, Three.js</div>
+            <ul class="r-list">
+              <li>Built and deployed a travel site with an interactive Three.js 3D globe, clickable location pins, and photo modals.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card resume-doc">
+          <h2>Experience</h2>
+          <div class="r-item">
+            <div class="r-head"><h3>Warehouse Associate, Amazon</h3><span class="r-date">Apr 2023 &ndash; Present</span></div>
+            <div class="r-sub">Union City, GA</div>
+            <ul class="r-list">
+              <li>Inspected and processed hundreds of outbound shipments per shift for quality and accuracy while meeting throughput targets.</li>
+              <li>Collaborated to resolve workflow bottlenecks while maintaining safety standards.</li>
+            </ul>
+          </div>
+          <div class="r-item">
+            <div class="r-head"><h3>Customer Service Lead, Vorex Services</h3><span class="r-date">Jul 2020 &ndash; Jul 2022</span></div>
+            <div class="r-sub">Remote</div>
+            <ul class="r-list">
+              <li>Led onboarding and training for 45+ recruits, developed training materials, and ran 1:1 check-ins and a weekly mentor program.</li>
+              <li>Resolved escalated customer issues through to resolution.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card resume-doc">
+          <h2>Volunteer</h2>
+          <div class="r-item">
+            <div class="r-head"><h3>AV Sound Engineer, New Life Presbyterian Church</h3><span class="r-date">Mar 2023 &ndash; Present</span></div>
+            <div class="r-sub">South Fulton, GA</div>
+          </div>
         </div>
 
         <p class="download-note">
-          Can't see the PDF? <a href="Corey_Richards-Persad_Resume.pdf" target="_blank">Open it in a new tab →</a>
+          Prefer a file? <a href="Corey_Richards-Persad_Resume.pdf" target="_blank">Open the PDF in a new tab →</a>
         </p>
 
       </div>
@@ -89,7 +267,7 @@
 
   <footer style="border-top: 1px solid var(--border); padding: 28px 0; margin-top: auto;">
     <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-      <span style="font-size:0.85rem; color:var(--text-muted);">© 2025 Corey Richards-Persad</span>
+      <span style="font-size:0.85rem; color:var(--text-muted);">© 2026 Corey Richards-Persad</span>
       <div style="display:flex; gap:16px;">
         <a href="mailto:coreyrich1210@gmail.com" style="font-size:0.85rem; color:var(--text-muted);">Email</a>
         <a href="https://www.linkedin.com/in/corey-richards-persad/" target="_blank" style="font-size:0.85rem; color:var(--text-muted);">LinkedIn</a>
